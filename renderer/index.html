@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>RBX Flight</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-midnight">
+<div id="bg"></div>
+
+<div class="titlebar">
+  <div class="brand"><span class="plane">🚀</span>RBX Flight</div>
+  <div class="win-controls">
+    <button id="w-min">—</button>
+    <button id="w-max">▢</button>
+    <button id="w-close">✕</button>
+  </div>
+</div>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="logo">RBX <span>Flight</span></div>
+    <nav>
+      <button class="nav-btn active" data-page="home">🏠 Главная</button>
+      <button class="nav-btn" data-page="fps">⚡ FPS и задержка</button>
+      <button class="nav-btn" data-page="graphics">🎨 Графика</button>
+      <button class="nav-btn" data-page="effects">✨ Эффекты</button>
+      <button class="nav-btn" data-page="pro">🧪 Продвинутое</button>
+      <button class="nav-btn" data-page="profiles">💾 Профили</button>
+      <button class="nav-btn" data-page="appearance">🎭 Оформление</button>
+      <button class="nav-btn" data-page="log">📜 Журнал</button>
+    </nav>
+    <div class="sidebar-foot">
+      <div id="rbxStatus" class="status-chip">Проверка Roblox…</div>
+    </div>
+  </aside>
+
+  <main class="content">
+
+    <section class="page" id="page-home">
+      <h1>RBX Flight 3.0</h1>
+      <p class="lead">Твой Roblox — твои правила. Выбери профиль и запускай.</p>
+
+      <div class="preset-row">
+        <div class="preset-card" data-preset="Максимум FPS">
+          <div class="preset-ico">🔥</div>
+          <div class="preset-name">Максимум FPS</div>
+          <div class="preset-desc">Всё по минимуму, Vulkan, без теней и постэффектов</div>
+        </div>
+        <div class="preset-card" data-preset="Баланс">
+          <div class="preset-ico">⚖️</div>
+          <div class="preset-name">Баланс</div>
+          <div class="preset-desc">Высокий FPS, но живая картинка</div>
+        </div>
+        <div class="preset-card" data-preset="Красота">
+          <div class="preset-ico">💎</div>
+          <div class="preset-name">Красота</div>
+          <div class="preset-desc">Future-свет, сглаживание 4x, лимит 144</div>
+        </div>
+      </div>
+
+      <div class="cards">
+        <div class="stat-card"><div class="stat-label">Профиль</div><div class="stat-value" id="curProfile">—</div></div>
+        <div class="stat-card"><div class="stat-label">Лимит FPS</div><div class="stat-value" id="curFps">—</div></div>
+        <div class="stat-card"><div class="stat-label">API</div><div class="stat-value" id="curApi">—</div></div>
+        <div class="stat-card"><div class="stat-label">Свет</div><div class="stat-value" id="curLight">—</div></div>
+      </div>
+
+      <button class="btn btn-primary btn-big" id="launchBtn">🚀 &nbsp;ЗАПУСТИТЬ ROBLOX</button>
+      <p class="hint">Запусти Roblox один раз обычным способом, если лаунчер его не находит.</p>
+    </section>
+
+    <section class="page hidden" id="page-fps">
+      <h2>⚡ FPS и задержка</h2>
+      <div class="field">
+        <label>Лимит FPS: <b id="fpsCapLabel">240</b></label>
+        <input type="range" id="fpsCap" min="30" max="1000" step="10">
+        <div class="check-row"><input type="checkbox" id="fpsUnlimited"><label for="fpsUnlimited">Без лимита FPS</label></div>
+        <p class="hint">На мониторе 60 Гц выше 60 глаз не видит, зато просадок в замесах не будет.</p>
+      </div>
+      <div class="field">
+        <label>Буфер кадров: <b id="frameBufferLabel">1</b></label>
+        <input type="range" id="frameBuffer" min="1" max="4" step="1">
+        <p class="hint">1 — минимальная задержка (для шутеров), 4 — стабильнее картинка.</p>
+      </div>
+    </section>
+
+    <section class="page hidden" id="page-graphics">
+      <h2>🎨 Графика</h2>
+      <div class="field">
+        <label>Рендер API</label>
+        <select id="api">
+          <option value="vulkan">Vulkan (обычно больше FPS)</option>
+          <option value="d3d11">Direct3D 11</option>
+          <option value="d3d10">Direct3D 10</option>
+          <option value="opengl">OpenGL</option>
+          <option value="auto">Как в Roblox по умолчанию</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Сглаживание MSAA</label>
+        <select id="msaa">
+          <option value="0">Выкл (максимум FPS)</option>
+          <option value="2">2x</option>
+          <option value="4">4x</option>
+          <option value="8">8x (макс качество)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Качество рендера: <b id="qualityLabel">Авто</b></label>
+        <input type="range" id="quality" min="0" max="21" step="1">
+        <p class="hint">0 — авто (как в Roblox). 1 — быстро, 21 — красиво.</p>
+      </div>
+      <div class="field">
+        <label>Технология света</label>
+        <select id="lighting">
+          <option value="auto">Как в Roblox</option>
+          <option value="voxel">Voxel (макс FPS)</option>
+          <option value="future">Future (самая красивая)</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="page hidden" id="page-effects">
+      <h2>✨ Эффекты</h2>
+      <div class="check-row"><input type="checkbox" id="postFxOff"><label for="postFxOff">Отключить постэффекты (блюр, блики) — прирост FPS</label></div>
+      <div class="check-row"><input type="checkbox" id="graySky"><label for="graySky">Серое небо (известный FPS-трюк)</label></div>
+      <div class="check-row"><input type="checkbox" id="gpuCulling"><label for="gpuCulling">GPU-сортировка света (быстрее)</label></div>
+    </section>
+
+    <section class="page hidden" id="page-pro">
+      <h2>🧪 Продвинутое</h2>
+      <div class="check-row"><input type="checkbox" id="noTelemetry"><label for="noTelemetry">Отключить телеметрию Roblox</label></div>
+
+      <h3>Свои FastFlags</h3>
+      <p class="hint">Знаешь конкретный флаг — добавь его сюда. Он применится ко всем запускам.</p>
+      <div class="flag-row">
+        <input type="text" id="flagName" placeholder="Имя флага, например FFlagDebugSkyGray">
+        <input type="text" id="flagValue" placeholder="Значение (True / 999 / …)">
+        <button class="btn" id="addFlag">＋ Добавить</button>
+      </div>
+      <div id="flagList" class="flag-list"></div>
+
+      <h3>Резервная копия</h3>
+      <button class="btn btn-danger" id="restoreBtn">↩ Сбросить настройки Roblox</button>
+      <p class="hint">Возвращает файл ClientAppSettings.json к состоянию до наших изменений.</p>
+    </section>
+
+    <section class="page hidden" id="page-profiles">
+      <h2>💾 Профили</h2>
+      <p class="hint">Профиль — это весь набор настроек сразу. Переключайся одним кликом.</p>
+      <div class="profile-row">
+        <select id="profileSel"></select>
+        <button class="btn btn-primary" id="applyProfile">Применить</button>
+      </div>
+      <div class="field">
+        <input type="text" id="newProfileName" placeholder="Имя нового профиля">
+        <button class="btn" id="saveAsProfile">＋ Сохранить текущее как профиль</button>
+      </div>
+      <button class="btn btn-danger" id="delProfile">🗑 Удалить выбранный профиль</button>
+    </section>
+
+    <section class="page hidden" id="page-appearance">
+      <h2>🎭 Оформление</h2>
+      <div class="field">
+        <label>Акцентный цвет</label>
+        <div class="swatches" id="swatches"></div>
+      </div>
+      <div class="field">
+        <label>Фон</label>
+        <select id="theme">
+          <option value="midnight">Полночь (тёмно-синий)</option>
+          <option value="nebula">Туманность (фиолетовый)</option>
+          <option value="ember">Уголь (тёмно-красный)</option>
+          <option value="forest">Лес (зелёный)</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" id="saveAppearance">💾 Сохранить оформление</button>
+    </section>
+
+    <section class="page hidden" id="page-log">
+      <h2>📜 Журнал</h2>
+      <pre id="logBox" class="logbox"></pre>
+      <button class="btn" id="clearLog">Очистить журнал</button>
+    </section>
+
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

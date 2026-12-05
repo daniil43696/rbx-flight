@@ -1,0 +1,23 @@
+{
+  "name": "rbx-flight",
+  "version": "3.0.0",
+  "description": "RBX Flight - custom Roblox launcher with profiles and FastFlags",
+  "main": "main.js",
+  "author": "daniil43696",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^28.3.3",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.daniil.rbxflight",
+    "productName": "RBX Flight",
+    "directories": { "output": "dist" },
+    "files": ["main.js", "preload.js", "renderer/**/*"],
+    "win": { "target": "nsis" }
+  }
+}
